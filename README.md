@@ -96,6 +96,16 @@ pip install -e ./polymetis
 
 ## Launch Polymetis
 
+The default arm profile is `franka_panda_robotiq_2f85`. Its
+[URDF](polymetis/data/franka_panda/panda_arm_robotiq_2f85.urdf) places the
+tool center point (`panda_link8`) 170.05 mm along the flange's +Z axis, with
+the same orientation as the flange. This fixed point is halfway between
+the fully open and fully closed fingertip heights.
+
+For the original Panda flange frame, pass `robot_model=franka_panda` to
+`launch_robot.py`. Select the full profile so the end-effector link index
+changes from 8 to 7 along with the URDF.
+
 To launch the robot or gripper server:
 
 ```bash
